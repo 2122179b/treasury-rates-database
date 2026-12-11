@@ -1,0 +1,69 @@
+// Diagrama relacional de mercado_tasas
+// Pegar en https://dbdiagram.io
+
+Table fuentes {
+  fuente_id int [pk, increment]
+  nombre varchar(120) [not null]
+  institucion varchar(150) [not null]
+  url varchar(300) [not null]
+  fecha_consulta date [not null]
+}
+
+Table series {
+  serie_id int [pk, increment]
+  codigo varchar(20) [not null, unique]
+  nombre varchar(180) [not null]
+  frecuencia varchar(10) [not null, note: 'DIARIA o MENSUAL']
+  unidad varchar(50) [not null]
+  ajuste_estacional varchar(40) [not null, default: 'NO AJUSTADA']
+  fuente_id int [not null]
+}
+
+Table observaciones {
+  observacion_id bigint [pk, increment]
+  serie_id int [not null]
+  fecha date [not null]
+  valor decimal(12,5)
+
+  indexes {
+    (serie_id, fecha) [unique]
+    fecha
+  }
+}
+
+Table modelos {
+  modelo_id int [pk, increment]
+  nombre varchar(120) [not null, unique]
+  tipo varchar(60) [not null]
+  descripcion text
+  fecha_creacion date [not null]
+  estado varchar(15) [default: 'EN_PRUEBA']
+}
+
+Table predicciones {
+  prediccion_id bigint [pk, increment]
+  modelo_id int [not null]
+  serie_id int [not null]
+  fecha_origen date [not null]
+  fecha_objetivo date [not null]
+  valor_estimado decimal(12,5) [not null]
+  valor_real decimal(12,5)
+}
+
+Table metricas_modelo {
+  metrica_id bigint [pk, increment]
+  modelo_id int [not null]
+  serie_id int [not null]
+  fecha_evaluacion date [not null]
+  conjunto varchar(20) [not null]
+  mae decimal(14,6)
+  rmse decimal(14,6)
+  r2 decimal(10,6)
+}
+
+Ref: series.fuente_id > fuentes.fuente_id
+Ref: observaciones.serie_id > series.serie_id
+Ref: predicciones.modelo_id > modelos.modelo_id
+Ref: predicciones.serie_id > series.serie_id
+Ref: metricas_modelo.modelo_id > modelos.modelo_id
+Ref: metricas_modelo.serie_id > series.serie_id

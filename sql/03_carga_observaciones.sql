@@ -1,0 +1,2 @@
+-- Archivo de ejemplo. Se sobrescribe al ejecutar: python src/02_generar_carga_sql.py
+-- Ejecutar DESPUÉS de 01_esquema.sql y 02_catalogos.sql.
