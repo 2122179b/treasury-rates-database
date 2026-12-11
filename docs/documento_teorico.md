@@ -221,7 +221,7 @@ En el script de Python, la persistencia del modelo se hace dentro de una sola tr
 
 Se calcularon promedio, mínimo, máximo y correlación entre las tasas. La correlación de Pearson es
 
-$$r = \frac{\operatorname{cov}(X, Y)}{s_X \cdot s_Y}$$
+$$r = \frac{\text{cov}(X, Y)}{s_X \cdot s_Y}$$
 
 Su valor está entre −1 y 1. Un valor cercano a 1 indica asociación lineal positiva, cercano a −1 asociación negativa, y cercano a cero, ausencia de asociación lineal marcada. **No implica causalidad.**
 
@@ -242,7 +242,11 @@ $$\text{DGS10}_t = \beta_0 + \beta_1\,\text{DGS10}_{t-1} + \beta_2\,\text{DGS10}
 
 ### 12.4 Métricas de evaluación
 
-$$\text{MAE} = \frac{1}{n}\sum_{i=1}^{n}\lvert y_i - \hat{y}_i\rvert \qquad \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2} \qquad R^2 = 1 - \frac{\sum(y_i-\hat{y}_i)^2}{\sum(y_i-\bar{y})^2}$$
+$$\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} \left| y_i - \hat{y}_i \right|$$
+
+$$\text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} \left( y_i - \hat{y}_i \right)^2}$$
+
+$$R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}$$
 
 MAE y RMSE miden el tamaño del error en **puntos porcentuales**. RMSE penaliza con más fuerza los errores grandes. R² compara el ajuste con una referencia basada en la media; un valor alto **no garantiza** capacidad predictiva fuera de muestra.
 
